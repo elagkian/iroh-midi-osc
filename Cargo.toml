@@ -1,0 +1,48 @@
+[package]
+name = "midi-iroh"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "osc-receiver"
+path = "src/osc_receiver.rs"
+
+[[bin]]
+name = "osc-sender"
+path = "src/osc_sender.rs"
+
+[[bin]]
+name = "osc-peer"
+path = "src/peer.rs"
+
+[[bin]]
+name = "midi-receiver"
+path = "src/midi_receiver.rs"
+
+[[bin]]
+name = "midi-sender"
+path = "src/midi_sender.rs"
+
+[dependencies]
+iroh = { version = "0.95", default-features = false }
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+rosc = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64-simd = "0.8"
+rodio = "0.19"
+device_query = "2.1"
+
+# MIDI file parsing
+midly = "0.5"
+
+# MIDI device input/output
+midir = "0.9"
+
+# Optional SoundFont support
+oxisynth = { version = "0.1", optional = true }
+
+[features]
+default = []
+soundfont = ["oxisynth"]
