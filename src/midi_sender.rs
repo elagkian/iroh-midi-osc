@@ -419,7 +419,7 @@ async fn midi_device_mode(sender: &mut MidiSender, device_state: &DeviceState) -
     
     let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<MidiEvent>();
     
-    let _conn = midi_in.connect(
+    let _conn = match midi_in.connect(
         port,
         "midi-iroh-input",
         move |_timestamp, message, _| {
@@ -440,7 +440,13 @@ async fn midi_device_mode(sender: &mut MidiSender, device_state: &DeviceState) -
             }
         },
         (),
-    )?;
+    ) {
+        Ok(conn) => conn,
+        Err(e) => {
+            println!("Error connecting to MIDI device: {}", e);
+            return Ok(Mode::Live);
+        }
+    };
     
     let mut key1_pressed = false;
     let mut key2_pressed = false;
